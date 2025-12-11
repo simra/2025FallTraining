@@ -1,0 +1,44 @@
+import java.util.Scanner;
+
+public class VendingMachine {
+    Scanner myScanner = new Scanner(System.in);
+    // myScanner.nextFloat() to receive cash input...
+    // declare private variables
+    // ...
+
+    SodaFlavor lookupSodaFlavor(string input) {
+        String lowerInput = input.toLowerCase();
+    
+        for (SodaFlavor flavor : SodaFlavor.values()) {
+            if (flavor.name().toLowerCase().equals(lowerInput)) {
+            return flavor;
+        }
+    }
+    }
+
+    VendingMachine() {
+        // set the initial state to START.
+    }
+
+    void doAcceptCash() {
+        // implement logic for accept cash
+    }
+    void reset() {
+        // restores to start state 
+    }
+
+    void run() {
+        while (true) {
+            switch (myState) {
+                case START:
+
+                case ACCEPT_CASH:
+                    doAcceptCash();
+                    break;
+
+                // other states...
+                default:
+            }
+        }
+    }
+}

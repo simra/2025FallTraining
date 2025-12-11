@@ -1,0 +1,43 @@
+## Vending Machine Design
+
+
+States:
+
+enum State {
+    START, ACCEPT_CASH, MAKE_CHANGE, DISPENSE_SODA, MAKE_CHANGE, END
+}
+
+enum SodaFlavor {
+    COKE, SPRITE, ORANGE, ROOTBEER, NUM_FLAVORS
+}
+// int value of NUM_FLAVORS (or any other enum value)
+SodaFlavor.NUM_FLAVORS.ordinal();
+
+START -> ACCEPT_CASH
+ACCEPT_CASH ->  
+    if enough money : 
+        MAKE_SELECTION 
+    else ACCEPT_CASH    [cancel -> MAKE_CHANGE ]
+
+MAKE_SELECTION ->  
+    if sufficient inventory:
+      DISPENSE_SODA 
+    else:
+     MAKE_SELECTION    [cancel -> MAKE_CHANGE]
+DISPENSE_SODA -> MAKE_CHANGE
+MAKE_CHANGE -> ACCEPT_CASH
+END
+
+
+Member variables:
+
+- int[] inventory - array of soda quantities
+- float current_balance
+- float total_balance
+
+
+Other classes? enums, etc?
+
+enum SodaFlavor {
+    COKE, SPRITE, etc
+}
